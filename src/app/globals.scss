@@ -1,0 +1,258 @@
+:root {
+  --bg: #331707;
+  --text: #f5e6df;
+  --logo-block: #f5e6df;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#__next {
+  height: 100%;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Notch Grotesk";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 16px;
+  width: 100vw;
+  height: 100vh;
+}
+
+.sticky {
+  background-color: #331707;
+  color: #ffe9d9;
+}
+
+.content {
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  max-width: 600px;
+  display: flex;
+}
+
+.logo {
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 24px;
+  z-index: 2;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  &:nth-child(2) {
+    gap: 26px;
+  }
+
+  .block {
+    background: #ffe9d9;
+    width: 40px;
+    height: 40px;
+
+    &.block-1 {
+      transform: rotate(42deg);
+      transform-origin: bottom right;
+    }
+
+    &.block-2 {
+      margin-right: 10px;
+
+
+    }
+
+    &.block-3 {
+      margin-bottom: 20px;
+      transform: rotate(0);
+    }
+
+    &.block-5 {
+      transform: rotate(-45deg);
+    }
+
+    &.block-6 {
+      margin-left: 10px;
+    }
+
+    &.block-2,
+    &.block-4,
+    &.block-6 {
+      transform: rotate(0);
+    }
+  }
+}
+
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cubes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  transform-style: preserve-3d;
+  perspective: 10000px;
+  // opacity: 1;
+  opacity: 0;
+
+  .cube {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    transform-style: preserve-3d;
+
+    &.cube-1 {
+      top: -55%;
+      left: 37.5%;
+      transform: translate3d(-50%, -50%, -30000px) rotateX(360deg) rotateY(-360deg) rotateZ(-48deg);
+    }
+
+    &.cube-2 {
+      top: -35%;
+      left: 32.5%;
+      transform: translate3d(-50%, -50%, -30000px) rotateX(-180deg) rotateY(180deg) rotateZ(90deg);
+    }
+
+    &.cube-3 {
+      top: -65%;
+      left: 50%;
+      transform: translate3d(-50%, -50%, -30000px) rotateX(-90deg) rotateY(-90deg) rotateZ(-180deg);
+    }
+
+    &.cube-4 {
+      top: -35%;
+      left: 50%;
+      transform: translate3d(-50%, -50%, -30000px) rotateX(-90deg) rotateY(-90deg) rotateZ(-180deg);
+    }
+
+    &.cube-5 {
+      top: -55%;
+      left: 62.5%;
+      transform: translate3d(-50%, -50%, -30000px) rotateX(180deg) rotateY(180deg) rotateZ(-135deg);
+    }
+
+    &.cube-6 {
+      top: -35%;
+      left: 67.5%;
+      transform: translate3d(-50%, -50%, -30000px) rotateX(-90deg) rotateY(-180deg) rotateZ(-180deg);
+    }
+
+    >div {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      transform-style: preserve-3d;
+      backface-visibility: visible;
+    }
+
+    .front {
+      transform: translateZ(75px);
+    }
+
+    .back {
+      transform: translateZ(-75px) rotateY(180deg);
+    }
+
+    .right {
+      transform: translateX(75px) rotateY(90deg);
+    }
+
+    .left {
+      transform: translateX(-75px) rotateY(-90deg);
+    }
+
+    .top {
+      transform: translateY(-75px) rotateX(90deg);
+    }
+
+    .bottom {
+      transform: translateY(75px) rotateX(-90deg);
+    }
+  }
+}
+
+.header-1 {
+  width: 60%;
+  position: absolute;
+  top: 70%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  transform-origin: center center;
+  text-align: center;
+  color: #ffe9d9;
+
+  h1 {
+    font-weight: 400;
+    font-size: 4rem;
+    line-height: 1;
+  }
+}
+
+.header-2 {
+  width: 30%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  transform-origin: center center;
+  text-align: center;
+  color: #ffe9d9;
+  opacity: 0;
+  filter: blur(10px);
+}
+
+section {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.about {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-color: #cdb9ab;
+  color: #331707;
+}
+
+.pin-spacer {
+  order: 0;
+  place-self: auto;
+  grid-area: auto;
+  z-index: auto;
+  float: none;
+  flex-shrink: 1;
+  display: block;
+  margin: 0px;
+  inset: 0px;
+  position: relative;
+  flex-basis: auto;
+  overflow: visible;
+  box-sizing: border-box;
+  width: 1536px;
+  height: 1910px;
+  padding: 0px 0px 1528px;
+}
